@@ -1,1 +1,113 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom Monitor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fc;color:#183451}
+header{background:#1454a0;color:white;padding:22px 30px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:23px}
+header p{margin:6px 0 0;color:#d5e6ff}
+.logo{font-size:27px;font-weight:bold}
+main{max-width:1200px;margin:30px auto;padding:0 20px}
+.welcome{margin-bottom:25px}
+.welcome h2{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat,.panel{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 12px #193e7010}
+.stat strong{display:block;font-size:30px;color:#1454a0;margin-top:8px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+button{background:#1454a0;color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button:hover{background:#0b3974}
+button.secondary{background:#e5effc;color:#1454a0}
+.students{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.student{background:white;border-radius:13px;padding:15px;box-shadow:0 3px 12px #193e7010}
+.screen{height:130px;border-radius:8px;background:#e6effb;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#426a9a;margin-bottom:13px}
+.screen span{font-size:35px}
+.student h3{margin:7px 0}
+.status{font-size:12px;color:#188452;font-weight:bold}
+.offline{color:#888}
+.student p{font-size:13px;color:#687d94}
+footer{text-align:center;color:#71839a;padding:35px}
+.modal{display:none;position:fixed;inset:0;background:#10243dcc;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;padding:25px;border-radius:14px;width:min(480px,100%)}
+textarea{width:100%;padding:12px;border:1px solid #b9cbe0;border-radius:8px;margin:12px 0;font:inherit}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}.students{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.students{grid-template-columns:1fr}header{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>👁 Classroom Monitor</h1>
+  <p>Teacher control centre</p>
+ </div>
+ <div class="logo">CM</div>
+</header>
+<main>
+ <section class="welcome">
+  <h2>Welcome, Teacher! 👋</h2>
+  <p>Manage your classroom and connected student devices.</p>
+ </section>
+ <section class="stats">
+  <div class="stat">Total students<strong>6</strong></div>
+  <div class="stat">Online<strong>4</strong></div>
+  <div class="stat">Offline<strong>1</strong></div>
+  <div class="stat">Away<strong>1</strong></div>
+ </section>
+ <div class="toolbar">
+  <h2>My Classroom</h2>
+  <button onclick="alert('Device connection will be added in a future development stage.')">＋ Connect device</button>
+ </div>
+ <section class="students" id="students"></section>
+</main>
+<footer>Classroom Monitor · Blue Edition · Version 1.0</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <h2 id="studentTitle">Student screen</h2>
+  <div class="screen"><span>🖥️</span>Demo screen preview</div>
+  <p>This is a demonstration preview, not a live screen connection.</p>
+  <button onclick="closeModal()">Close</button>
+ </div>
+</div>
+
+<script>
+const students=[
+ ["Student 01","Windows laptop","Online","Working on Maths"],
+ ["Student 02","iPad","Online","Reading English"],
+ ["Student 03","Chromebook","Away","No activity detected"],
+ ["Student 04","Windows laptop","Online","Working on Science"],
+ ["Student 05","Android tablet","Offline","Disconnected"],
+ ["Student 06","MacBook","Online","Working on assignment"]
+];
+
+const container=document.getElementById("students");
+
+students.forEach((s,i)=>{
+ const card=document.createElement("div");
+ card.className="student";
+ card.innerHTML=`
+  <div class="screen"><span>🖥️</span>Screen preview</div>
+  <h3>${s[0]}</h3>
+  <div class="${s[2]==="Offline"?"status offline":"status"}">● ${s[2]}</div>
+  <p>${s[1]}</p>
+  <p>${s[3]}</p>
+  <button onclick="openModal(${i})">View details</button>
+ `;
+ container.appendChild(card);
+});
+
+function openModal(i){
+ document.getElementById("studentTitle").textContent=students[i][0];
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+</script>
+</body>
+</html>
+
